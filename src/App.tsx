@@ -18,8 +18,8 @@ const DEFAULT_LOAN: LoanInputs = {
   origBal: 352000,
   rate: 5.875,
   termMo: 180,
-  curBal: 245000,
-  moLeft: 154,
+  curBal: 227645,
+  moLeft: 153,
 };
 
 const DEFAULT_SCENARIO: ScenarioInputs = {
