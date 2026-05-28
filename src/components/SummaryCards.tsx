@@ -10,6 +10,7 @@ interface Props {
 export default function SummaryCards({ result, selectedK }: Props) {
   const {
     curPmt, curInt, curPri,
+    recastBal,
     newPmt, newInt, newPri,
     moSave, breakeven,
   } = result;
@@ -54,7 +55,11 @@ export default function SummaryCards({ result, selectedK }: Props) {
         <div className="text-3xl font-black tracking-tight tabular-nums text-gray-900">
           {cc(newPmt)}
         </div>
-        <div className="grid grid-cols-2 gap-2 mt-4">
+        <div className="bg-gray-50 rounded-lg p-3 mt-3 border-l-[3px] border-blue-400">
+          <div className="text-xs uppercase tracking-wide text-gray-500 mb-1">Principal Balance</div>
+          <div className="text-base font-bold tabular-nums text-gray-800">{cc(recastBal)}</div>
+        </div>
+        <div className="grid grid-cols-2 gap-2 mt-3">
           <div className="bg-gray-50 rounded-lg p-3 border-l-[3px] border-red-400">
             <div className="text-xs uppercase tracking-wide text-gray-500 mb-1">1st Mo Interest</div>
             <div className="text-base font-bold tabular-nums text-gray-800">{cc(newInt)}</div>
