@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { LoanInputs, ScenarioInputs, RecastResult, TimingDataPoint, AmortDataPoint, ScenarioRow } from './types';
 import {
   pmt,
@@ -13,6 +13,7 @@ import SummaryCards from './components/SummaryCards';
 import TimingChart from './components/TimingChart';
 import AmortChart from './components/AmortChart';
 import ComparisonTable from './components/ComparisonTable';
+import EquityTimelinePage from './pages/EquityTimelinePage';
 
 const DEFAULT_LOAN: LoanInputs = {
   origBal: 352000,
@@ -28,7 +29,24 @@ const DEFAULT_SCENARIO: ScenarioInputs = {
   extraMonthly: 0,
 };
 
+type Page = 'recast' | 'timeline';
+
+function getPageFromLocation(): Page {
+  const base = import.meta.env.BASE_URL;
+  const path = window.location.pathname;
+  const rel = path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, '');
+  return rel.replace(/\/+$/, '') === 'equity-timeline' ? 'timeline' : 'recast';
+}
+
 export default function App() {
+  const [page, setPage] = useState<Page>(getPageFromLocation);
+
+  useEffect(() => {
+    const onPopState = () => setPage(getPageFromLocation());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const [loan, setLoan] = useState<LoanInputs>(DEFAULT_LOAN);
   const [scenario, setScenario] = useState<ScenarioInputs>(DEFAULT_SCENARIO);
 
@@ -183,6 +201,10 @@ export default function App() {
       } satisfies ScenarioRow;
     }).filter((row): row is ScenarioRow => row !== null);
   }, [loan, scenario, curPmt, result.intNoRecast]);
+
+  if (page === 'timeline') {
+    return <EquityTimelinePage />;
+  }
 
   return (
     <div className="bg-slate-100 min-h-screen">

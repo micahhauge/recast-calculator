@@ -50,3 +50,28 @@ export interface ScenarioRow {
   breakeven: number | null;
   isSelected: boolean;
 }
+
+export interface LifeEvent {
+  id: string;
+  emoji: string;
+  label: string;
+  date: string; // ISO yyyy-mm-dd
+}
+
+export interface HomeValueInputs {
+  currentValue: number;
+  appreciationPct: number;
+  realtorFeePct: number;
+}
+
+export interface TimelineScenario {
+  id: string;
+  name: string;
+  color: string;
+  extraMonthly: number;
+  startDate: string; // ISO yyyy-mm-dd
+  homeValue: HomeValueInputs;
+  events: LifeEvent[];
+}
+
+export type TimelinePoint = Record<string, number | string>;
